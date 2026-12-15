@@ -14,6 +14,12 @@ export const columns = widths.map((w, i) => ({
   width: w / total,
 }));
 
+/** Index of the letter at a horizontal position from 0 to 1. */
+export function letterAt(x: number) {
+  const i = columns.findIndex((c) => x < c.left + c.width + GAP / total / 2);
+  return i === -1 ? columns.length - 1 : i;
+}
+
 const f = (n: number) => Math.round(n * 10) / 10;
 const p = (parts: TemplateStringsArray, ...v: number[]) =>
   parts.reduce((out, part, i) => out + part + (i < v.length ? f(v[i]) : ""), "");

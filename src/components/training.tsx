@@ -43,22 +43,34 @@ export function Training() {
         </p>
       </div>
       {panels.map((p) => (
-        <article key={p.word} className="sticky top-0 h-svh min-h-[36rem] overflow-hidden bg-black">
-          <Image
-            data-drift="4"
-            src={p.image}
-            alt={p.alt}
-            fill
-            sizes="100vw"
-            className={`object-cover brightness-[0.72] ${p.position}`}
-          />
-          <div className="absolute inset-x-edge bottom-8 grid grid-cols-12 items-end gap-x-6 gap-y-5 md:bottom-10">
-            <h3 data-reveal className="display col-span-12 text-giant lg:col-span-8">
-              {p.word}
-            </h3>
-            <p data-reveal className="col-span-12 max-w-[38ch] font-medium lg:col-span-4 lg:justify-self-end">
-              {p.text}
-            </p>
+        <article
+          key={p.word}
+          data-stack
+          className="sticky top-0 h-svh min-h-[36rem] overflow-hidden bg-black"
+        >
+          <div className="absolute inset-0 overflow-hidden">
+            <Image
+              data-drift="4"
+              src={p.image}
+              alt={p.alt}
+              fill
+              sizes="(max-aspect-ratio: 1/1) 80vh, 100vw"
+              className={`object-cover brightness-[0.72] ${p.position}`}
+            />
+            <div className="absolute inset-x-edge bottom-8 grid grid-cols-12 items-end gap-x-6 gap-y-5 md:bottom-10">
+              <h3
+                data-reveal
+                className="display col-span-12 text-[23vw] leading-[0.8] lg:col-span-8 lg:text-giant"
+              >
+                {p.word}
+              </h3>
+              <p
+                data-reveal
+                className="col-span-12 max-w-[38ch] font-medium lg:col-span-4 lg:justify-self-end"
+              >
+                {p.text}
+              </p>
+            </div>
           </div>
         </article>
       ))}

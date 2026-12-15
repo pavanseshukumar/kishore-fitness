@@ -1,7 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { NameBars } from "@/components/name-bars";
 import { nav } from "@/lib/site";
+import { plans } from "@/lib/week";
+
+const menuLoads = plans[5].map((d) => d.load);
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -26,6 +30,13 @@ export function Header() {
     };
   }, []);
 
+  useEffect(() => {
+    document.documentElement.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.documentElement.style.overflow = "";
+    };
+  }, [open]);
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 text-white transition-[transform,background-color] duration-300 focus-within:translate-y-0 ${
@@ -46,6 +57,11 @@ export function Header() {
             Start training
           </a>
         </nav>
+        {solid && !open && (
+          <a href="#start" className="enter action mr-2 ml-auto min-h-11 px-4 text-small md:hidden">
+            Start training
+          </a>
+        )}
         <button
           type="button"
           aria-expanded={open}
@@ -60,17 +76,22 @@ export function Header() {
         id="menu"
         aria-label="Menu"
         hidden={!open}
-        className="h-[calc(100svh-4.5rem)] bg-black px-edge pt-8 md:hidden"
+        className={`h-[calc(100dvh-4.5rem)] flex-col bg-black px-edge pt-4 pb-5 md:hidden ${open ? "flex" : "hidden"}`}
       >
-        <ul className="grid gap-5">
-          {[...nav, { href: "#start", label: "Start training" }].map((l) => (
-            <li key={l.href}>
-              <a href={l.href} onClick={() => setOpen(false)} className="display text-head">
+        <ul className="grid gap-4">
+          {[...nav, { href: "#start", label: "Start training" }].map((l, i) => (
+            <li key={l.href} className="enter" style={{ animationDelay: `${i * 50}ms` }}>
+              <a
+                href={l.href}
+                onClick={() => setOpen(false)}
+                className="display block text-head active:text-red"
+              >
                 {l.label}
               </a>
             </li>
           ))}
         </ul>
+        <NameBars loads={menuLoads} rise className="mt-8 min-h-0 w-full flex-1 text-red" />
       </nav>
     </header>
   );

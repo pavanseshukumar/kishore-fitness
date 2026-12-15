@@ -20,7 +20,7 @@
   --text-body--line-height: 1.5;
   --text-lead: clamp(1.375rem, 1.15rem + 0.9vw, 2rem);
   --text-lead--line-height: 1.25;
-  --text-head: clamp(2.75rem, 1.2rem + 6vw, 7.5rem);
+  --text-head: clamp(3.25rem, 1.2rem + 6vw, 7.5rem);
   --text-head--line-height: 0.88;
   --text-giant: clamp(4.5rem, 17vw, 19rem);
   --text-giant--line-height: 0.78;

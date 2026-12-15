@@ -11,9 +11,10 @@ function ScrollTriggerSync() {
 }
 
 /**
- * Smooth scrolling plus two page-wide behaviours:
+ * Smooth scrolling plus three page-wide behaviours:
  *   data-reveal         rises into place once, staggered with its neighbours
  *   data-drift="8"      a picture that slides by that percentage inside its frame
+ *   data-stack          on phones, a pinned panel sinks back while the next one covers it
  */
 export function Motion() {
   const lenis = useRef<LenisRef>(null);
@@ -63,6 +64,18 @@ export function Motion() {
           scrollTrigger: { trigger: el.parentElement, start: "top bottom", end: "bottom top", scrub: true },
         },
       );
+    });
+
+    gsap.matchMedia().add("(max-width: 1023px)", () => {
+      const panels = gsap.utils.toArray<HTMLElement>("[data-stack]");
+      panels.slice(0, -1).forEach((panel, i) => {
+        gsap.to(panel.firstElementChild, {
+          scale: 0.86,
+          opacity: 0.35,
+          ease: "none",
+          scrollTrigger: { trigger: panels[i + 1], start: "top bottom", end: "top top", scrub: true },
+        });
+      });
     });
   });
 
